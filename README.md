@@ -4,7 +4,7 @@ A Rails 8 community platform with encrypted messaging, cohort-based groups, geog
 
 ## Tech Stack
 
-- Ruby 3.3.8 / Rails 8.1.2
+- Ruby 3.3.14 / Rails 8.1.2
 - SQLite3 (multi-database in production)
 - Hotwire (Turbo + Stimulus), TailwindCSS, Importmap, Propshaft
 - Devise + devise_invitable, Pundit
