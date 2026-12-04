@@ -21,17 +21,23 @@ class ImageVariantProcessingTest < ActiveSupport::TestCase
   end
 
   test "avatar display variant is sharpened like image_processing 1.x thumbnails" do
+    upload = source_image.write_to_buffer(".png")
     user = users.admin
-    user.avatar.attach(io: StringIO.new(source_image.write_to_buffer(".png")), filename: "avatar.png", content_type: "image/png")
+    user.avatar.attach(io: StringIO.new(upload), filename: "avatar.png", content_type: "image/png")
 
-    assert_equal true, user.avatar.variant(:display).variation.transformations[:sharpen]
+    transformations = user.avatar.variant(:display).variation.transformations
+    assert_equal [ 200, 200, { sharpen: true } ], transformations[:resize_to_fill]
+    assert_nil transformations[:sharpen]
 
     display = Vips::Image.new_from_buffer(user.avatar.variant(:display).processed.download, "")
-    unsharpened = Vips::Image.new_from_buffer(
-      user.avatar.variant(resize_to_fill: [ 200, 200 ], sharpen: false).processed.download, ""
+    sharpen_mask = Vips::Image.new_from_array(
+      [ [ -1, -1, -1 ], [ -1, 32, -1 ], [ -1, -1, -1 ] ],
+      24
     )
+    expected = Vips::Image.thumbnail_buffer(upload, 200, height: 200, crop: :centre)
+      .conv(sharpen_mask, precision: :integer)
 
     assert_equal [ 200, 200 ], [ display.width, display.height ]
-    assert_not_equal unsharpened.write_to_buffer(".png"), display.write_to_buffer(".png")
+    assert_equal 0, (display - expected).abs.max
   end
 end
