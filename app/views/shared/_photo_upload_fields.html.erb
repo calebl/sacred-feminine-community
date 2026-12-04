@@ -5,7 +5,7 @@
   <% if local_assigns[:editing] && post.photos.attached? %>
     <% post.photos.each do |photo| %>
       <div class="relative group" data-photo-wrapper>
-        <%= image_tag photo.variant(resize_to_fill: [80, 80]), class: "w-20 h-20 object-cover rounded-lg border border-gray-200 dark:border-gray-600" %>
+        <%= image_tag photo.variant(resize_to_fill: [80, 80], sharpen: true), class: "w-20 h-20 object-cover rounded-lg border border-gray-200 dark:border-gray-600" %>
         <button type="button"
                 data-action="photo-upload#removeExisting"
                 data-photo-upload-id-param="<%= photo.id %>"

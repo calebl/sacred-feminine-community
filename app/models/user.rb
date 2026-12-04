@@ -84,7 +84,7 @@ class User < ApplicationRecord
   has_many :blocked_by_blocks, class_name: "UserBlock", foreign_key: :blocked_id, dependent: :destroy, inverse_of: :blocked
 
   has_one_attached :avatar do |attachable|
-    attachable.variant :display, resize_to_fill: [ 200, 200 ]
+    attachable.variant :display, resize_to_fill: [ 200, 200 ], sharpen: true
   end
 
   # A new password or a removal signs every app device out, the way Devise
