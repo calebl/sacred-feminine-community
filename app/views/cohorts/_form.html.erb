@@ -43,7 +43,7 @@
 
     <% if cohort.header_image.attached? %>
       <div data-image-cropper-target="existingImage" class="mb-3 rounded-xl overflow-hidden">
-        <%= image_tag cohort.header_image.variant(resize_to_limit: [2400, 800]), class: "w-full rounded-xl" %>
+        <%= image_tag cohort.header_image.variant(resize_to_limit: [ 2400, 800, { sharpen: true } ]), class: "w-full rounded-xl" %>
       </div>
       <% if cohort.persisted? %>
         <label class="flex items-center gap-2 mb-3 text-sm text-gray-600 dark:text-gray-400">
